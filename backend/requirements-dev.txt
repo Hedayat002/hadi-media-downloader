@@ -34,11 +34,11 @@ packaging==26.4
     # via pytest
 pluggy==1.7.0
     # via pytest
-pydantic==2.13.4
+pydantic==2.14.4
     # via
     #   -r requirements.in
     #   fastapi
-pydantic-core==2.46.4
+pydantic-core==2.50.5
     # via pydantic
 pygments==2.21.0
     # via pytest
@@ -48,11 +48,9 @@ starlette==1.10.0
     # via fastapi
 typing-extensions==4.16.0
     # via
-    #   anyio
     #   fastapi
     #   pydantic
     #   pydantic-core
-    #   starlette
     #   typing-inspection
 typing-inspection==0.4.5
     # via
