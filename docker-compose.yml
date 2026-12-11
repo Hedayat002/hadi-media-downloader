@@ -1,0 +1,37 @@
+services:
+  worker:
+    build: ./backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MEDIA_SIGNING_KEY: ${MEDIA_SIGNING_KEY:-}
+      MEDIA_ORIGINS: ${MEDIA_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      MEDIA_MAX_BYTES: ${MEDIA_MAX_BYTES:-200000000}
+      MEDIA_MAX_SECONDS: ${MEDIA_MAX_SECONDS:-1200}
+      MEDIA_CONCURRENCY: ${MEDIA_CONCURRENCY:-2}
+      MEDIA_MAX_JOBS: ${MEDIA_MAX_JOBS:-4}
+      MEDIA_DAILY_LIMIT: ${MEDIA_DAILY_LIMIT:-100}
+      MEDIA_DISABLED: ${MEDIA_DISABLED:-0}
+      MEDIA_APPROVED_SOURCES: ${MEDIA_APPROVED_SOURCES:-}
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g,mode=1777
+    mem_limit: 3g
+    cpus: 2
+    pids_limit: 100
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_MEDIA_API_URL: ${NEXT_PUBLIC_MEDIA_API_URL:-http://localhost:8000}
+        NEXT_PUBLIC_SOURCE_REPO: ${NEXT_PUBLIC_SOURCE_REPO:-}
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      worker:
+        condition: service_healthy
